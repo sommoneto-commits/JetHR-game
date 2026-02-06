@@ -78,7 +78,12 @@
       var c = CHARACTERS[state.character];
       $('#topbar-char').textContent = c.emoji + ' ' + c.power;
     }
-    $('#topbar-points').textContent = state.totalPoints + ' PTS';
+    var ptsEl = $('#topbar-points');
+    if (ptsEl) {
+      var valEl = ptsEl.querySelector('.topbar-points-value');
+      if (valEl) valEl.textContent = state.totalPoints;
+      else ptsEl.textContent = state.totalPoints + ' PTS';
+    }
   }
 
   // ══════════════════════════════════════
@@ -570,7 +575,7 @@
 
   function updateGame3HUD() {
     $('#game3-timer').textContent = Math.ceil(game3TimeLeft) + 's';
-    $('#game3-attempts').textContent = 'Tentativi: ' + game3Attempts;
+    $('#game3-attempts').textContent = 'Tentativo ' + game3Attempts;
   }
 
   function spawnObstacle() {
