@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KILL BUREAUCRACY — Jet HR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header id="topbar" class="topbar hidden" aria-label="Barra di stato giocatore">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span id="topbar-name" class="topbar-name"></span>
+        <span id="topbar-char" class="topbar-char"></span>
+      </div>
+      <div class="topbar-right">
+        <span id="topbar-points" class="topbar-points">0 PTS</span>
+        <button id="topbar-leaderboard-btn" class="topbar-link" aria-label="Mostra leaderboard">LEADERBOARD</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE: WELCOME -->
+  <section id="page-welcome" class="page active" aria-label="Benvenuto">
+    <div class="container">
+      <div class="welcome-hero">
+        <h1 class="title-xl">KILL BUREAUCRACY</h1>
+        <p class="subtitle">Un gioco narrativo per imparare a combattere la burocrazia.</p>
+      </div>
+
+      <div class="welcome-headline">
+        <h2>JUST LANDED. YOUR MISSION BEGINS NOW.</h2>
+      </div>
+
+      <div class="welcome-sections">
+        <div class="welcome-block">
+          <h3>Cos'è questo gioco?</h3>
+          <p>Non è un quiz. Non è una challenge.</p>
+          <p><strong>È il tuo rituale di attivazione in Jet HR.</strong></p>
+          <p>È il momento in cui scopri:</p>
+          <ul>
+            <li><strong>Chi sei</strong> (il tuo ruolo, il tuo superpower)</li>
+            <li><strong>Come giochiamo</strong> (velocità, autonomia, ownership)</li>
+            <li><strong>Cosa combattiamo</strong> (la burocrazia)</li>
+          </ul>
+        </div>
+
+        <div class="welcome-block">
+          <h3>Perché esiste?</h3>
+          <p>In Italia la burocrazia non è un dettaglio. È una catena. Rallenta. Complica. Spegne la voglia di fare impresa.</p>
+          <p><strong>Marco e Francesco hanno fondato Jet HR per tagliarla.</strong></p>
+          <p>Adesso tocca a te.</p>
+        </div>
+
+        <div class="welcome-block">
+          <h3>La vera finalità</h3>
+          <p>Questo gioco non è per passare il tempo.</p>
+          <p><strong>È per insegnarti la cultura Jet dal primo minuto.</strong></p>
+          <p>Ogni scelta che fai, ogni scenario che affronti, ogni superpower che scopri... ti mostra come pensiamo davvero.</p>
+          <p>Come decidiamo. Come agiamo. Come <strong>UCCIDIAMO</strong> la burocrazia.</p>
+        </div>
+
+        <div class="welcome-block">
+          <h3>Al termine del gioco</h3>
+          <p>Non avrai un punteggio.</p>
+          <p><strong>Avrai il permesso ufficiale di giocare da Jet HR Warrior.</strong></p>
+          <p>Il tuo superpower sarà attivo. La cultura Jet sarà dentro di te. E avrai imparato come si combatte davvero.</p>
+        </div>
+
+        <p class="welcome-ready"><strong>Pronto?</strong></p>
+      </div>
+
+      <button id="btn-start" class="btn-primary btn-lg">DECOLLA ADESSO 🚀</button>
+    </div>
+  </section>
+
+  <!-- PAGE: CHARACTER SELECT -->
+  <section id="page-character" class="page" aria-label="Scelta personaggio">
+    <div class="container">
+      <h2 class="title-lg">Scegli il tuo personaggio</h2>
+
+      <div class="name-input-row">
+        <label for="player-name" class="label">Nome giocatore</label>
+        <input type="text" id="player-name" class="input" placeholder="Il tuo nome..." maxlength="30" required aria-label="Nome giocatore">
+      </div>
+
+      <div id="character-grid" class="character-grid">
+        <button class="char-card" data-char="account" aria-label="Seleziona Account">
+          <span class="char-emoji">🚀</span>
+          <h3 class="char-title">ACCOUNT</h3>
+          <p class="char-power">Superpower: <strong>ACCELERATE</strong></p>
+          <p class="char-desc">Velocizzi relazioni, chiudi deal, decidi al volo.<br>Il tuo potere è far muovere le cose. Veloce.</p>
+        </button>
+        <button class="char-card" data-char="payroll" aria-label="Seleziona Payroll Specialist">
+          <span class="char-emoji">⚙️</span>
+          <h3 class="char-title">PAYROLL SPECIALIST</h3>
+          <p class="char-power">Superpower: <strong>AUTOMATE</strong></p>
+          <p class="char-desc">Automatizzi processi, elimini errori, fluisci.<br>Il tuo potere è trasformare il caos in sistema.</p>
+        </button>
+        <button class="char-card" data-char="onboarding" aria-label="Seleziona Onboarding Manager">
+          <span class="char-emoji">🤝</span>
+          <h3 class="char-title">ONBOARDING MANAGER</h3>
+          <p class="char-power">Superpower: <strong>CONNECT</strong></p>
+          <p class="char-desc">Connetti persone, crea network, comunica.<br>Il tuo potere è trasformare estranei in guerrieri.</p>
+        </button>
+        <button class="char-card" data-char="sales" aria-label="Seleziona Sales">
+          <span class="char-emoji">💪</span>
+          <h3 class="char-title">SALES</h3>
+          <p class="char-power">Superpower: <strong>CLOSE</strong></p>
+          <p class="char-desc">Chiudi ostacoli, vendi veloce, libera il percorso.<br>Il tuo potere è rimuovere ogni barriera.</p>
+        </button>
+        <button class="char-card" data-char="developer" aria-label="Seleziona Software Developer">
+          <span class="char-emoji">🔗</span>
+          <h3 class="char-title">SOFTWARE DEVELOPER</h3>
+          <p class="char-power">Superpower: <strong>INTEGRATE</strong></p>
+          <p class="char-desc">Integri sistemi, collochi processi, unifica.<br>Il tuo potere è far parlare i sistemi tra loro.</p>
+        </button>
+        <button class="char-card" data-char="designer" aria-label="Seleziona Product Designer">
+          <span class="char-emoji">✨</span>
+          <h3 class="char-title">PRODUCT DESIGNER</h3>
+          <p class="char-power">Superpower: <strong>SIMPLIFY</strong></p>
+          <p class="char-desc">Semplifichi UX, tagli rumore, design puro.<br>Il tuo potere è rendere complesso semplice.</p>
+        </button>
+      </div>
+
+      <div class="warriors-section">
+        <h3>🚀 GUERRIERI GIÀ ATTERRATI</h3>
+        <p>Chi ha scelto il loro superpower:</p>
+        <table class="warriors-table" aria-label="Guerrieri già atterrati">
+          <thead>
+            <tr><th>Personaggio</th><th>Ruolo</th><th>Superpower</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Alice Chiello</td><td>Account</td><td>🚀 ACCELERATE</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <button id="btn-start-mission" class="btn-primary btn-lg" disabled aria-label="Inizia la missione">INIZIA LA MISSIONE</button>
+    </div>
+  </section>
+
+  <!-- PAGE: GAME 1 INTRO -->
+  <section id="page-game1-intro" class="page" aria-label="Introduzione Game 1">
+    <div class="container">
+      <h2 class="title-lg">GAME 1: SPOT THE BUREAUCRACY</h2>
+      <p class="subtitle">Quiz a risposta multipla</p>
+      <div class="game-intro-text">
+        <p>Ti mostreremo <strong>5 processi aziendali</strong>. Alcuni sono essenziali. Altri sono burocrazia pura.</p>
+        <p>Tuo obiettivo? <strong>Identificare quale non serve.</strong></p>
+        <p class="game-scoring">Ogni risposta corretta = <strong>10 punti</strong>. Velocità bonus: -5 secondi = <strong>+5 punti</strong>.</p>
+      </div>
+      <button id="btn-game1-start" class="btn-primary">INIZIA IL QUIZ</button>
+    </div>
+  </section>
+
+  <!-- PAGE: GAME 1 PLAY -->
+  <section id="page-game1" class="page" aria-label="Game 1 Quiz">
+    <div class="container">
+      <div class="game-header">
+        <h2>🎯 GAME 1: SPOT THE BUREAUCRACY</h2>
+        <div id="game1-timer" class="timer" aria-live="polite">00:00</div>
+      </div>
+
+      <form id="game1-form" class="quiz-form" novalidate>
+        <div class="quiz-question">
+          <p><strong>1.</strong> Una riunione per organizzare la riunione è burocrazia?</p>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="q1" value="SI" required> SI</label>
+            <label class="radio-label"><input type="radio" name="q1" value="NO"> NO</label>
+          </div>
+        </div>
+        <div class="quiz-question">
+          <p><strong>2.</strong> Approvare una spesa di €50 attraverso 3 livelli gerarchici è necessario?</p>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="q2" value="SI" required> SI</label>
+            <label class="radio-label"><input type="radio" name="q2" value="NO"> NO</label>
+          </div>
+        </div>
+        <div class="quiz-question">
+          <p><strong>3.</strong> Un form per richiedere un form è essenziale?</p>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="q3" value="SI" required> SI</label>
+            <label class="radio-label"><input type="radio" name="q3" value="NO"> NO</label>
+          </div>
+        </div>
+        <div class="quiz-question">
+          <p><strong>4.</strong> Richiedere 3 firme su una stessa decisione semplice è efficiente?</p>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="q4" value="SI" required> SI</label>
+            <label class="radio-label"><input type="radio" name="q4" value="NO"> NO</label>
+          </div>
+        </div>
+        <div class="quiz-question">
+          <p><strong>5.</strong> Un report mensile che nessuno legge è burocrazia?</p>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="q5" value="SI" required> SI</label>
+            <label class="radio-label"><input type="radio" name="q5" value="NO"> NO</label>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">INVIA RISPOSTE</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAGE: GAME 1 RESULTS -->
+  <section id="page-game1-results" class="page" aria-label="Risultati Game 1">
+    <div class="container">
+      <h2 class="title-lg">RISULTATI — GAME 1</h2>
+      <div id="game1-recap" class="recap-box"></div>
+      <button id="btn-game2" class="btn-primary">PROSSIMO: GAME 2</button>
+    </div>
+  </section>
+
+  <!-- PAGE: GAME 2 INTRO -->
+  <section id="page-game2-intro" class="page" aria-label="Introduzione Game 2">
+    <div class="container">
+      <h2 class="title-lg">GAME 2: FAST TRACK CHALLENGE</h2>
+      <p class="subtitle">Puzzle logico</p>
+      <div class="game-intro-text">
+        <p>Ti diamo un processo complicato e pieno di passaggi inutili.</p>
+        <p>Tuo compito? <strong>Trovare il percorso più veloce da A a B</strong>, eliminando le diramazioni burocratiche.</p>
+        <p class="game-scoring">Risolvi il puzzle, scegli il percorso ottimale.</p>
+      </div>
+      <button id="btn-game2-start" class="btn-primary">INIZIA IL PUZZLE</button>
+    </div>
+  </section>
+
+  <!-- PAGE: GAME 2 PLAY -->
+  <section id="page-game2" class="page" aria-label="Game 2 Puzzle">
+    <div class="container">
+      <div class="game-header">
+        <h2>🗺️ GAME 2: FAST TRACK CHALLENGE</h2>
+        <div id="game2-timer" class="timer" aria-live="polite">00:00</div>
+      </div>
+      <p class="game2-instructions">Clicca sui nodi in sequenza per tracciare il percorso più breve da <strong>START</strong> a <strong>END</strong>.</p>
+      <div id="game2-map" class="game2-map" aria-label="Mappa percorso">
+        <svg id="game2-svg" viewBox="0 0 700 420" class="game2-svg" aria-hidden="true"></svg>
+      </div>
+      <div class="game2-controls">
+        <p id="game2-path-display" class="game2-path">Percorso: —</p>
+        <div class="game2-btns">
+          <button id="btn-game2-reset" class="btn-secondary">RESET</button>
+          <button id="btn-game2-confirm" class="btn-primary" disabled>CONFERMA PERCORSO</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: GAME 2 RESULTS -->
+  <section id="page-game2-results" class="page" aria-label="Risultati Game 2">
+    <div class="container">
+      <h2 class="title-lg">RISULTATI — GAME 2</h2>
+      <div id="game2-recap" class="recap-box"></div>
+      <button id="btn-game3" class="btn-primary">PROSSIMO: GAME 3</button>
+    </div>
+  </section>
+
+  <!-- PAGE: GAME 3 INTRO -->
+  <section id="page-game3-intro" class="page" aria-label="Introduzione Game 3">
+    <div class="container">
+      <h2 class="title-lg">GAME 3: JET SPEED ESCAPE</h2>
+      <p class="subtitle">Sfida di velocità</p>
+      <div class="game-intro-text">
+        <p>Stai in una stanza piena di form, autorizzazioni e scartoffie.</p>
+        <p>Tuo obiettivo? <strong>Trovare l'uscita nel minor tempo possibile.</strong></p>
+        <p class="game-scoring">Sopravvivi 30 secondi per uscire. Nessuna collisione = bonus!</p>
+      </div>
+      <button id="btn-game3-start" class="btn-primary">INIZIA LA FUGA</button>
+    </div>
+  </section>
+
+  <!-- PAGE: GAME 3 PLAY -->
+  <section id="page-game3" class="page" aria-label="Game 3 Runner">
+    <div class="container container-wide">
+      <div class="game-header">
+        <h2>🏃 GAME 3: JET SPEED ESCAPE</h2>
+        <div class="game3-hud">
+          <span id="game3-timer" class="timer" aria-live="polite">30s</span>
+          <span id="game3-attempts" class="hud-info">Tentativi: 1</span>
+        </div>
+      </div>
+      <p class="game3-instructions">Usa <strong>↑ / ↓</strong> (o i pulsanti) per cambiare corsia. Evita i documenti!</p>
+      <div class="canvas-wrapper">
+        <canvas id="game3-canvas" width="800" height="360" aria-label="Area di gioco runner"></canvas>
+      </div>
+      <div class="game3-mobile-controls">
+        <button id="btn-lane-up" class="btn-mobile-control" aria-label="Corsia su">▲ SU</button>
+        <button id="btn-lane-down" class="btn-mobile-control" aria-label="Corsia giù">▼ GIÙ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: RESULTS -->
+  <section id="page-results" class="page" aria-label="Risultati finali">
+    <div class="container">
+      <h2 class="title-xl">MISSION COMPLETE</h2>
+      <div id="final-results" class="final-results-box"></div>
+      <button id="btn-save-result" class="btn-primary btn-lg">SALVA RISULTATO</button>
+
+      <div class="leaderboard-section">
+        <h3 class="title-lg">LEADERBOARD</h3>
+        <table id="leaderboard-table" class="leaderboard-table" aria-label="Classifica">
+          <thead>
+            <tr><th>#</th><th>Nome</th><th>Personaggio</th><th>Punti</th><th>Data</th></tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+        <button id="btn-reset-leaderboard" class="btn-danger">RESET LEADERBOARD</button>
+      </div>
+
+      <button id="btn-replay" class="btn-secondary btn-lg">GIOCA DI NUOVO</button>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD OVERLAY -->
+  <div id="leaderboard-overlay" class="overlay hidden" aria-label="Leaderboard overlay">
+    <div class="overlay-content">
+      <div class="overlay-header">
+        <h3 class="title-lg">LEADERBOARD</h3>
+        <button id="btn-close-leaderboard" class="btn-close" aria-label="Chiudi leaderboard">&times;</button>
+      </div>
+      <table class="leaderboard-table" aria-label="Classifica">
+        <thead>
+          <tr><th>#</th><th>Nome</th><th>Personaggio</th><th>Punti</th><th>Data</th></tr>
+        </thead>
+        <tbody id="leaderboard-overlay-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
